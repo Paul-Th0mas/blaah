@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.blaah.calendar</string>
+    <key>CFBundleName</key>
+    <string>Blaah calendar</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>Blaah reads who is invited to the meeting happening now, so it can spell their names and title the notes. It stays on this Mac.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>Blaah reads who is invited to the meeting happening now, so it can spell their names and title the notes. It stays on this Mac.</string>
+</dict>
+</plist>

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+meetings/
+models/
+evals/
+dist/
+build/
+*.egg-info/
+helpers/macos/*/build/

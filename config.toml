@@ -1,0 +1,101 @@
+# Blaah shared defaults. Personal settings (your name, your model, your LLM provider)
+# go in your user config file (~/.config/blaah/config.toml on macOS, or
+# %LOCALAPPDATA%\blaah\config.toml on Windows) — `blaah setup` writes it.
+# Set BLAAH_CONFIG to override the personal config path.
+
+[user]
+# Your name and nicknames: when someone says one, Blaah hands you a reply.
+names = []
+
+[audio]
+# "" = follow the system default microphone. Otherwise a substring of a device name to pin.
+input_device = ""
+# When the default mic is a Bluetooth headset, prefer the built-in mic instead so your
+# headphones stay in high-quality audio mode and don't deliver near-silence.
+prefer_builtin_mic = true
+# Also capture system audio (remote call participants), mixed with the mic:
+# "" = off (mic only), "all" = everything playing, or on macOS a bundle substring ("zoom", "chrome").
+# On Windows this uses WASAPI loopback; on macOS 14.2+ it uses a native CoreAudio process tap.
+system_audio = "all"
+system_gain = 1.0
+mic_gain = 1.0
+sample_rate = 16000
+chunk_seconds = 2.0
+
+[stt]
+# "auto" picks parakeet_mlx on Apple Silicon macOS (when installed) and parakeet_onnx everywhere else.
+# Built-ins: "auto", "parakeet_mlx", "parakeet_onnx"
+provider = "auto"
+
+[stt.parakeet_mlx]
+model = "mlx-community/parakeet-tdt-0.6b-v3"
+left_context = 256
+right_context = 256
+
+[stt.parakeet_onnx]
+# Downloaded automatically on first run from sherpa-onnx releases (~670 MB int8 bundle).
+model = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"
+onnx_provider = "cpu"
+num_threads = 4
+silence_seconds = 0.7
+max_utterance_seconds = 14.0
+vad_threshold = 0.008
+
+[llm]
+# Built-in providers: "lmstudio", "ollama", "openai"
+provider = "lmstudio"
+model = "qwen/qwen3.5-4b"
+temperature = 0.2
+max_notes_tokens = 700
+max_brief_tokens = 350
+
+[llm.lmstudio]
+base_url = "http://localhost:1234"
+context_length = 4096
+parallel = 1
+auto_load = true
+unload_others = true
+
+[llm.ollama]
+base_url = "http://localhost:11434"
+context_length = 4096
+keep_alive = "10m"
+
+[llm.openai]
+base_url = "http://localhost:8000"
+api_key = ""
+
+[tracker]
+interval_seconds = 45.0
+min_new_words = 40
+recent_window_seconds = 180.0
+
+[triggers]
+name_cooldown_seconds = 30.0
+notify = true
+auto_brief = true
+question_wait_seconds = 4.0
+
+[calendar]
+enabled = true
+# Optional path to a local .ics calendar file (works on both Windows and macOS).
+# Leave empty to use macOS Calendar.app (EventKit) on macOS or classic Outlook on Windows.
+ics_path = ""
+
+[speakers]
+enabled = true
+provider = "titanet"
+# Optional override; leave commented to use the voice model's own tuned threshold (0.35 for TitaNet).
+# threshold = 0.35
+remember_voices = false
+people = []
+
+[speakers.titanet]
+model = "nemo_en_titanet_small.onnx"
+num_threads = 2
+
+[storage]
+# Folder where meetings are stored (relative to project root, or absolute path e.g. an Obsidian vault).
+meetings_dir = "meetings"
+# Folder where downloaded ONNX models are cached. "" = OS user cache dir via platformdirs.
+models_dir = ""
