@@ -285,3 +285,12 @@ def test_relevant_excerpt_fallback_on_no_keyword_match():
     segs = [Segment(start=float(i), end=float(i + 1), text=f"Discussion item {i}") for i in range(5)]
     excerpt = relevant_excerpt(segs, "zzznonexistent", max_words=20)
     assert "Discussion item 4" in excerpt
+
+
+def test_prompts_forbid_guessing_unnamed_speakers_from_third_person_mentions():
+    from blaah.core.summary import PART_SYSTEM
+    from blaah.core.tracker import NOTES_SYSTEM
+
+    assert "prefer names said in the words themselves" not in NOTES_SYSTEM
+    assert "third person" in " ".join(NOTES_SYSTEM.split())
+    assert "third person" in " ".join(PART_SYSTEM.split())

@@ -20,7 +20,8 @@ BRIEF_SYSTEM = (
 lost the thread. Using the running notes and the last few minutes of machine transcript, tell them
 what is going on and what they could say — fast. Transcript words may be mis-heard; infer the likely
 meaning silently. Lines may start with who said them ("Dev: …", "Speaker 2" = not yet named); use
-the name when you say who asked.
+the name when you say who asked. Never guess a name for an unnamed "Speaker N" from someone
+mentioned in the third person.
 """
     + ANSWERS_RULE
     + """
@@ -51,6 +52,7 @@ QUESTION_SYSTEM = (
 said {user}'s name, usually to ask them something. Find what they were asked and give {user}
 answers they can say right now. The question is what matters; the background is only there for
 facts to answer with. Transcript words may be mis-heard; infer the likely meaning silently.
+Never guess a name for an unnamed "Speaker N" from someone mentioned in the third person.
 """
     + ANSWERS_RULE
     + """

@@ -10,8 +10,9 @@ from ..llm.base import LLMProvider
 from .meeting import MeetingRecord, attendee_note, fmt_duration
 
 PART_SYSTEM = """You read one part of an automatic meeting transcript and write compact notes on it.
-Each line is "[time] Speaker: words". Speaker labels come from voice matching and can be wrong;
-"Speaker 2" is a voice never named. Words may be mis-heard; infer the meaning silently.
+Each line is "[time] Speaker: words" ("Speaker 2" is a voice never named). Use the speaker
+label as written — NEVER assume an unnamed "Speaker N" is someone they mention in the third
+person ("used by John Hope"). Words may be mis-heard; infer the meaning silently.
 
 Output exactly these two sections, nothing else:
 

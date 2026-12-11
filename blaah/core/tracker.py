@@ -22,8 +22,11 @@ Rules:
 - Output ONLY the notes in exactly this markdown structure, no preamble or commentary.
 - Be concrete: names, numbers, dates, systems. No filler.
 - Keep the whole thing under 250 words.
-- Lines may start with who said them ("Dev: …"); "Speaker 2" is a voice not yet named. Speaker
-  labels come from voice matching and can be wrong; prefer names said in the words themselves.
+- Lines start with the speaker label ("Dev: …", or "Speaker 4: …" when unnamed). Use the
+  speaker label as written so notes match the transcript — NEVER guess a person's name for an
+  unnamed "Speaker N" from someone mentioned in the third person ("used by John Hope", "Jay
+  looked at …"), and never write redundant tags like "Speaker 1 (Speaker 1)" or invent speaker
+  numbers.
 - Talking about a problem or a piece of work is not owning it. Write "X raised …", never "X is
   working on …" unless they said so.
 - An action item needs an owner who took it on: they said they will do it ("I'll …", "let me …"),
