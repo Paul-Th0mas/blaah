@@ -181,3 +181,27 @@ def test_transcriber_batches_splits_sentences_and_flushes():
     segs = store.segments()
     assert [s.text for s in segs] == ["Hello world.", "Pending tail."]
     assert lives[-1] == ""
+
+
+def test_mic_capture_choose_device_macos_and_windows(monkeypatch):
+    from blaah.audio.capture import MicCapture
+
+    monkeypatch.setattr("blaah.audio.capture.default_input_id", lambda: 42)
+    monkeypatch.setattr("blaah.audio.capture.default_input_name", lambda _id: "AirPods Pro")
+    monkeypatch.setattr("blaah.audio.capture.builtin_input_name", lambda: "MacBook Pro Microphone")
+    monkeypatch.setattr("blaah.audio.capture.is_bluetooth_input", lambda _id, _name: True)
+    monkeypatch.setattr("blaah.audio.capture.resolve_input_device", lambda s: 3 if "MacBook" in s else None)
+
+    monkeypatch.setattr(sys, "platform", "darwin")
+    mac_mic = MicCapture(AudioCfg(prefer_builtin_mic=True))
+    assert mac_mic._choose_device() == 3
+    assert "Bluetooth" in mac_mic.choice_note
+
+    # Windows WinMM 31-char truncation matching full PortAudio builtin name
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr("blaah.audio.capture.default_input_name", lambda _id: "Microphone Array (Intel® Smart")
+    monkeypatch.setattr("blaah.audio.capture.builtin_input_name", lambda: "Microphone Array (Intel® Smart Sound Technology)")
+    monkeypatch.setattr("blaah.audio.capture.is_bluetooth_input", lambda _id, _name: False)
+    win_mic = MicCapture(AudioCfg(prefer_builtin_mic=True))
+    assert win_mic._choose_device() is None
+    assert win_mic.choice_note == ""

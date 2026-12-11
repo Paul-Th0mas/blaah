@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import queue
+import sys
 import threading
 import time
 from pathlib import Path
@@ -226,7 +227,11 @@ class MixedCapture(MicCapture):
 
     def start(self) -> None:
         self.system.start()
-        super().start()
+        try:
+            super().start()
+        except Exception:
+            self.system.stop()
+            raise
 
     def _mix(self, mono: np.ndarray) -> np.ndarray:
         mic = mono * self.mic_gain

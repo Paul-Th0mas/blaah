@@ -116,8 +116,8 @@ class Transcriber(threading.Thread):
         caps = self.speech_model.capabilities
         if not caps.punctuates:
             self.on_status("listening (no punctuation — pause splitting only)")
-        elif not caps.has_drafts or self.speech_model.finalize_lag_seconds > 5.0:
-            self.on_status("listening (delayed drafts)")
+        elif not caps.has_drafts:
+            self.on_status("listening (no live drafts)")
         else:
             self.on_status("listening")
         self.ready.set()
